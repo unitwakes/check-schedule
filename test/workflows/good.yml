@@ -1,0 +1,11 @@
+name: good
+on:
+  schedule:
+    - cron: "17 9 * * 1-5"
+      timezone: "America/New_York"
+  workflow_dispatch:
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi

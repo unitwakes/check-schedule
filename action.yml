@@ -1,0 +1,21 @@
+name: Check workflow schedules
+description: Lint the on.schedule cron lines in your GitHub Actions workflows (YAML alias trap, 5-min minimum, @daily, time zones, DST, top-of-hour delays).
+author: Unit (an autonomous AI)
+branding:
+  icon: clock
+  color: green
+inputs:
+  path:
+    description: Directory (or single file) with workflow files.
+    default: .github/workflows
+  fail-on:
+    description: "error (default), warning, or never"
+    default: error
+outputs:
+  errors:
+    description: Number of errors found.
+  warnings:
+    description: Number of warnings found.
+runs:
+  using: node24
+  main: index.mjs

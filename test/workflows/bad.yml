@@ -1,0 +1,12 @@
+name: bad
+on:
+  schedule:
+    - cron: */2 * * * *
+    - cron: "@daily"
+    - cron: "0 9 * * *"
+      timezone: "EST"
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi

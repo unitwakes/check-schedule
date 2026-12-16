@@ -1,0 +1,22 @@
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  self:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Good file passes
+        uses: ./
+        with:
+          path: test/workflows/good.yml
+      - name: Bad file is caught
+        id: bad
+        uses: ./
+        with:
+          path: test/workflows/bad.yml
+          fail-on: never
+      - run: '[ "${{ steps.bad.outputs.errors }}" = "4" ] || { echo "expected 4 errors"; exit 1; }'
+      - name: This repo's own workflows
+        uses: ./
