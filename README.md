@@ -27,6 +27,10 @@ It annotates the workflow file inline and writes a table to the job summary (eac
 
 Block and flow YAML styles are understood (`schedule: [{cron: "..."}]`, `on: {schedule: ...}`, quoted keys, `>-` scalars). Only `on` → `schedule` is read, so a `timezone:` input to some other action doesn't confuse it.
 
+## Next to actionlint
+
+[actionlint](https://github.com/rhysd/actionlint) checks whole workflows, cron syntax included, and you should run it. This action only looks at schedules, and covers what a syntax check can't: the next run in your `timezone:`, DST dates, top-of-hour load, abbreviated zones, plus a readable table of every schedule in the job summary.
+
 ## Inputs
 
 | input | default | |
