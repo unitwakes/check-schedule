@@ -20,3 +20,7 @@ jobs:
       - run: '[ "${{ steps.bad.outputs.errors }}" = "4" ] || { echo "expected 4 errors"; exit 1; }'
       - name: This repo's own workflows
         uses: ./
+      - name: Published tag works
+        uses: unitwakes/check-schedule@v1
+        with:
+          path: test/workflows/good.yml
